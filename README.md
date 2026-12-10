@@ -1,6 +1,10 @@
-# USV Swarm Path Planning: DML-MATD3 and MATD3
+# Autonomous Path Planning for USV Swarm Based on Dual-Module Learning MATD3
 
-Research code for **Autonomous Path Planning for USV Swarm Based on Dual-Module Learning MATD3**. The repository provides two separate training and evaluation pipelines on a shared 15-USV simulation environment.
+This repository provides the research code associated with the following paper: **Autonomous Path Planning for USV Swarm Based on Dual-Module Learning MATD3**, Published in *IEEE Transactions on Cybernetics*, 2026.
+
+**Paper:** [https://doi.org/10.1109/TCYB.2026.3689944](https://doi.org/10.1109/TCYB.2026.3689944)
+
+The repository provides two independent training and evaluation pipelines built on a shared 15-USV simulation environment, implementing the proposed DML-MATD3 framework for autonomous USV swarm path planning in complex and dynamic maritime environments.
 
 ## Repository layout
 
@@ -61,8 +65,18 @@ python -m dml_matd3.test --episodes 5 --no-gui --save-gif
 
 Use `--checkpoint PATH` to choose a model, `--seed N` for a different set of scenes, and `--sea-state` to override the checkpoint's sea state. Both algorithms write only to `output/` by default.
 
-## Relationship to the paper
+## Citation
 
-This code implements the main dual-module functions but is **not an exact reproduction of the paper's experiment**. The current environment has 15 USVs, 12 static obstacles, 8 dynamic obstacles, a 1.5 m target radius, a 1 s action interval, and a 250-step limit. The manuscript's principal scenario uses 6 static and 4 dynamic obstacles, a 2 m target radius, a 0.1 s interval, and up to 1,000 steps. Here the policy controls normalized thrust and torque, while the manuscript describes surge velocity and yaw rate actions. The code shares MG/CA parameters across the 15 USVs and uses mean team context in the critics; the manuscript describes per-USV networks. An existing collision shield can also prevent collisions independently of the learned policies. Report `shield_interventions` alongside collision counts when evaluating safety.
+If you find this repository useful in your research, please cite our paper:
 
-Results depend on the environment settings, random seeds, training duration, and whether guidance is enabled. Do not compare the output CSVs directly with the paper's tables without matching those settings.
+@article{zhou2026autonomous,
+  title={Autonomous Path Planning for USV Swarm Based on Dual-Module Learning MATD3},
+  author={Zhou, Yuhang and Wu, Xiang and Wang, Jiacun and Li, Yuan
+          and Tao, Dejin and Ma, Lifeng and Bo, Yuming},
+  journal={IEEE Transactions on Cybernetics},
+  volume={56},
+  number={10},
+  pages={5557--5570},
+  year={2026},
+  doi={10.1109/TCYB.2026.3689944}
+}
