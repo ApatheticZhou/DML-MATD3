@@ -70,13 +70,21 @@ Use `--checkpoint PATH` to choose a model, `--seed N` for a different set of sce
 If you find this repository useful in your research, please cite our paper:
 
 @article{zhou2026autonomous,
+
   title={Autonomous Path Planning for USV Swarm Based on Dual-Module Learning MATD3},
+  
   author={Zhou, Yuhang and Wu, Xiang and Wang, Jiacun and Li, Yuan
           and Tao, Dejin and Ma, Lifeng and Bo, Yuming},
+          
   journal={IEEE Transactions on Cybernetics},
+  
   volume={56},
+  
   number={10},
+  
   pages={5557--5570},
+  
   year={2026},
+  
   doi={10.1109/TCYB.2026.3689944}
 }
